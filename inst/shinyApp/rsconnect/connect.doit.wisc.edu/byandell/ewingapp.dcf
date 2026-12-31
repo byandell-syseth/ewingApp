@@ -1,0 +1,13 @@
+name: ewingapp
+title: ewingApp
+username: byandell
+account: byandell
+server: connect.doit.wisc.edu
+hostUrl: https://connect.doit.wisc.edu/__api__
+appId: 267
+bundleId: 5162
+url: https://connect.doit.wisc.edu/SystemsEthology/
+version: 1
+asMultiple: FALSE
+asStatic: FALSE
+ignoredFiles: appSimple.R

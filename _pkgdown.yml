@@ -1,0 +1,66 @@
+url: https://byandell-syseth.github.io/ewingApp/
+template:
+  bootstrap: 5
+  bootswatch: cosmo
+
+navbar:
+  structure:
+    left:  [home_site, demos, reference, github]
+    right: [search]
+  components:
+    home_site:
+      text: Software Portal
+      href: https://byandell-syseth.github.io/syseth_code/
+    demos:
+      text: Demos
+      href: demos/index.html
+    reference:
+      text: Reference
+      href: reference/index.html
+
+reference:
+  - title: "Simulation Platforms"
+    desc: "Full interactive bslib/Shiny simulation platforms."
+    contents:
+      - starts_with("sysethol_")
+      - starts_with("ecosystem_")
+      - starts_with("isle_royale_")
+  - title: "Concept Explorers"
+    desc: "Focused interactive apps for geometry, thermal splines, and timing mechanics."
+    contents:
+      - triangle_app
+      - starts_with("hexmove_")
+      - temp_app
+      - five_plot_app
+      - five_show_app
+      - fivetime_app
+      - starts_with("substrate_")
+  - title: "Modular UI & Server Components"
+    desc: "Reusable Shiny modules, Microscope/Telescope controls, and history/scrubber helpers."
+    contents:
+      - starts_with("age_class_")
+      - starts_with("axis_unit_")
+      - starts_with("dist_plot_")
+      - starts_with("download_")
+      - starts_with("env_plot_")
+      - starts_with("event_inspector_")
+      - starts_with("future_")
+      - starts_with("init_")
+      - starts_with("input_")
+      - starts_with("scale_mode_")
+      - starts_with("sim_")
+      - starts_with("snapshot_")
+      - starts_with("spotlight_")
+      - starts_with("step_size_")
+      - format_event_explainer
+      - get_snapshot
+      - parse_step_size
+      - pop_sim_history
+      - push_sim_history
+  - title: "Legacy & Archived Apps (Developer Reference)"
+    desc: "Earlier Shiny prototypes preserved for developer reference."
+    contents:
+      - starts_with("ewing")
+      - starts_with("mult")
+      - starts_with("origEwing")
+      - starts_with("simple")

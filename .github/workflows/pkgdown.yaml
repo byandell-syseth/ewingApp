@@ -1,0 +1,81 @@
+# pkgdown Reference + Quarto/Shinylive Demos Pipeline
+on:
+  push:
+    branches: [main]
+  pull_request:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+name: pkgdown.yaml
+
+permissions: read-all
+
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: site-${{ github.event_name != 'pull_request' || github.run_id }}
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout ewingApp
+        uses: actions/checkout@v4
+        with:
+          path: ewingApp
+
+      - name: Checkout sibling ewing (for Shinylive bundling)
+        uses: actions/checkout@v4
+        with:
+          repository: byandell-syseth/ewing
+          path: ewing
+
+      - name: Checkout sibling ewingGIS (for Shinylive bundling)
+        uses: actions/checkout@v4
+        with:
+          repository: byandell-syseth/ewingGIS
+          path: ewingGIS
+
+      - uses: r-lib/actions/setup-pandoc@v2
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          working-directory: ewingApp
+          extra-packages: any::pkgdown, any::shinylive, any::knitr, any::rmarkdown, local::.
+          needs: website
+
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+
+      - name: Render Quarto/Shinylive Demos
+        working-directory: ewingApp
+        run: |
+          quarto add quarto-ext/shinylive --no-prompt
+          quarto render
+        shell: bash
+
+      - name: Build pkgdown Home & Reference
+        working-directory: ewingApp
+        run: |
+          pkgdown::init_site()
+          pkgdown::build_home()
+          pkgdown::build_reference()
+        shell: Rscript {0}
+
+      - name: Disable Jekyll for GitHub Pages
+        working-directory: ewingApp
+        run: touch docs/.nojekyll
+
+      - name: Deploy to GitHub pages
+        if: github.event_name != 'pull_request'
+        uses: JamesIves/github-pages-deploy-action@v4
+        with:
+          clean: true
+          branch: gh-pages
+          folder: ewingApp/docs

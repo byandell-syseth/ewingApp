@@ -1,0 +1,27 @@
+project:
+  type: website
+  output-dir: docs
+  render:
+    - demos/*.qmd
+
+website:
+  title: "ewingApp Demos"
+  site-url: https://byandell-syseth.github.io/ewingApp
+  repo-url: https://github.com/byandell-syseth/ewingApp
+  navbar:
+    left:
+      - text: Software Portal
+        href: https://byandell-syseth.github.io/syseth_code/
+      - text: Demos
+        href: demos/index.qmd
+      - text: Reference
+        href: https://byandell-syseth.github.io/ewingApp/reference/index.html
+    right:
+      - icon: github
+        href: https://github.com/byandell-syseth/ewingApp
+        aria-label: GitHub Repository
+
+format:
+  html:
+    theme: cosmo
+    toc: false

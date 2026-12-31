@@ -1,0 +1,44 @@
+Package: ewingApp
+Title: Interactive Shiny Platforms and Concept Explorers for ewing
+Version: 0.1.0
+Date: 2026-12-31
+Author: Brian S. Yandell <yandell@stat.wisc.edu>
+Maintainer: Brian S. Yandell <yandell@stat.wisc.edu>
+Description: Interactive bslib/Shiny simulation platforms (sysethol_app,
+    ecosystem_app, isle_royale_app), focused concept explorers, Microscope/Telescope
+    scale-mode modules, and standalone Shinylive WebAssembly demos for ewing.
+License: GPL-3
+URL: https://byandell-syseth.github.io/ewingApp/,
+    https://github.com/byandell-syseth/ewingApp
+BugReports: https://github.com/byandell-syseth/ewingApp/issues
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports:
+    bslib,
+    cowplot,
+    dplyr,
+    DT,
+    ewing,
+    ewingGIS,
+    ggplot2,
+    grDevices,
+    graphics,
+    purrr,
+    rlang,
+    stringr,
+    shiny,
+    splines,
+    stats,
+    tibble,
+    tidyr,
+    tools,
+    utils
+Suggests:
+    GET,
+    sf,
+    testthat (>= 3.0.0)
+Remotes:
+    byandell-syseth/ewing,
+    byandell-syseth/ewingGIS
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.2
