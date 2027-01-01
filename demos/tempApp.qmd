@@ -27,7 +27,7 @@ render_standalone_app("temp_app", height = 750)
 Launch the interactive application natively in R:
 
 ```r
-library(ewing)
+library(ewingApp)
 
 temp_app()
 ```
