@@ -27,7 +27,7 @@ render_standalone_app("triangle_app", height = 750)
 Launch the interactive application natively in R:
 
 ```r
-library(ewing)
+library(ewingApp)
 
 triangle_app()
 ```
