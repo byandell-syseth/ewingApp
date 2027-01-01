@@ -27,7 +27,7 @@ render_standalone_app("isle_royale_app", height = 880)
 Launch the interactive application natively in R using exported package functions:
 
 ```r
-library(ewing)
+library(ewingApp)
 
 # Launch interactive offline Shiny app
 isle_royale_app()
@@ -46,6 +46,7 @@ Below is an executable simulation workflow displaying spatial individual organis
 #| fig.height: 7
 
 library(ewing)
+library(ewingGIS)
 library(ggplot2)
 
 # 1. Initialize Isle Royale spatial simulation with 1980 baseline counts (664 Moose, 50 Wolves)
