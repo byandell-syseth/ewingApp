@@ -63,7 +63,7 @@ render_standalone_app <- function(app_name, height = 800) {
     }
     
     # Auto-include historical wolf_moose.csv
-    csv_file <- { cands <- c(file.path(ir_dir, "wolf_moose.csv"), "../ewing/inst/doc/isle_royale/wolf_moose.csv", "../../ewing/inst/doc/isle_royale/wolf_moose.csv"); cands <- cands[nzchar(cands) & file.exists(cands)]; if (length(cands)) cands[1] else "" }
+    csv_file <- if (nzchar(ir_dir) && file.exists(file.path(ir_dir, "wolf_moose.csv"))) file.path(ir_dir, "wolf_moose.csv") else ""
     if (file.exists(csv_file)) {
       df_wm <- tryCatch(read.csv(csv_file, stringsAsFactors = FALSE), error = function(e) NULL)
       if (!is.null(df_wm)) {

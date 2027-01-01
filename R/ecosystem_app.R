@@ -40,7 +40,7 @@ ecosystem_input <- function(id, ecosystem = "isle_royale") {
 
   csv_path <- ewing::get_site_cache_file("wolf_moose.csv", site = ecosystem)
   if (csv_path == "" || !file.exists(csv_path)) {
-    csv_path <- file.path("inst", "doc", ecosystem, "wolf_moose.csv")
+    csv_path <- file.path("inst", "extdata", ecosystem, "wolf_moose.csv")
   }
 
   years <- 1980:2019
@@ -194,7 +194,7 @@ ecosystem_server <- function(id, ecosystem = "isle_royale") {
       yr <- as.numeric(input$start_year)
       csv_path <- ewing::get_site_cache_file("wolf_moose.csv", site = ecosystem)
       if (csv_path == "" || !file.exists(csv_path)) {
-        csv_path <- file.path("inst", "doc", ecosystem, "wolf_moose.csv")
+        csv_path <- file.path("inst", "extdata", ecosystem, "wolf_moose.csv")
       }
 
       if (file.exists(csv_path)) {
