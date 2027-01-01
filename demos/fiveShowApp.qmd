@@ -27,7 +27,7 @@ render_standalone_app("five_show_app", height = 650)
 Launch the interactive application natively in R:
 
 ```r
-library(ewing)
+library(ewingApp)
 
 five_show_app()
 ```
