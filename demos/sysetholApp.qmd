@@ -27,7 +27,7 @@ render_standalone_app("sysethol_app", height = 880)
 Launch the **Systems Ethology Platform** natively in R using exported package functions:
 
 ```r
-library(ewing)
+library(ewingApp)
 
 sysethol_app()
 ```
