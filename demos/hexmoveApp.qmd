@@ -27,7 +27,7 @@ render_standalone_app("hexmove_app", height = 850)
 Launch the interactive application natively in R:
 
 ```r
-library(ewing)
+library(ewingApp)
 
 hexmove_app()
 ```
